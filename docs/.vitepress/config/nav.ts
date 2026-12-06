@@ -57,7 +57,7 @@ export const nav: DefaultTheme.NavItem[] = [
     {
         text: 'Links',
         items: [
-            {text: 'GitHub', link: 'https://github.com/basmilius/raxos'},
+            {text: 'GitHub', link: 'https://github.com/RaxosPHP/workspace'},
             {text: 'Packagist', link: 'https://packagist.org/packages/raxos/'}
         ]
     }

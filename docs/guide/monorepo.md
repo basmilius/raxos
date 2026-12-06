@@ -5,7 +5,7 @@ outline: deep
 # Monorepo
 
 Raxos is developed as a single repository that tracks each library as a git **submodule**. Every
-submodule is its own repository on GitHub under `github.com/basmilius/raxos-<name>` and is published
+submodule is its own repository on GitHub under `github.com/RaxosPHP/<name>` and is published
 to Packagist as `raxos/<name>`.
 
 ## Layout

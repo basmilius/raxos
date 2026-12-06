@@ -10,7 +10,7 @@ Twenty-one PHP libraries for HTTP applications, persistence, background work and
 
 The root repository contains the documentation, shared test tooling and pinned library checkouts as Git submodules.
 
-[Documentation](https://raxos.dev) | [Package guide](https://raxos.dev/packages/) | [Release 3.2.0](https://github.com/basmilius/raxos/releases/tag/3.2.0)
+[Documentation](https://raxos.dev) | [Package guide](https://raxos.dev/packages/) | [Release 3.2.0](https://github.com/RaxosPHP/workspace/releases/tag/3.2.0)
 
 ## Installation
 
@@ -86,7 +86,7 @@ Put this entry point behind your web server and request `/health`. Route paramet
 Clone the workspace with its submodules and install the development dependencies:
 
 ```sh
-git clone --recurse-submodules https://github.com/basmilius/raxos.git
+git clone --recurse-submodules https://github.com/RaxosPHP/workspace.git
 cd raxos
 composer install
 php tools/validate.php

@@ -1,63 +1,63 @@
 [submodule "cache"]
 	path = cache
-	url = https://github.com/basmilius/raxos-cache
+	url = git@github.com:RaxosPHP/cache.git
 [submodule "collection"]
 	path = collection
-	url = git@github.com:basmilius/raxos-collection.git
+	url = git@github.com:RaxosPHP/collection.git
 [submodule "container"]
 	path = container
-	url = git@github.com:basmilius/raxos-container.git
+	url = git@github.com:RaxosPHP/container.git
 [submodule "contract"]
 	path = contract
-	url = git@github.com:basmilius/raxos-contract.git
+	url = git@github.com:RaxosPHP/contract.git
 [submodule "database"]
 	path = database
-	url = https://github.com/basmilius/raxos-database
+	url = git@github.com:RaxosPHP/database.git
 [submodule "datetime"]
 	path = datetime
-	url = git@github.com:basmilius/raxos-datetime.git
+	url = git@github.com:RaxosPHP/datetime.git
 [submodule "error"]
 	path = error
-	url = git@github.com:basmilius/raxos-error.git
+	url = git@github.com:RaxosPHP/error.git
 [submodule "foundation"]
 	path = foundation
-	url = https://github.com/basmilius/raxos-foundation
+	url = git@github.com:RaxosPHP/foundation.git
 [submodule "http"]
 	path = http
-	url = https://github.com/basmilius/raxos-http
+	url = git@github.com:RaxosPHP/http.git
 [submodule "mail"]
 	path = mail
-	url = https://github.com/basmilius/raxos-mail.git
+	url = git@github.com:RaxosPHP/mail.git
 [submodule "message-bus"]
 	path = message-bus
-	url = git@github.com:basmilius/raxos-message-bus.git
+	url = git@github.com:RaxosPHP/message-bus.git
 [submodule "oauth2"]
 	path = oauth2
-	url = https://github.com/basmilius/raxos-oauth2
+	url = git@github.com:RaxosPHP/oauth2.git
 [submodule "openapi"]
 	path = openapi
-	url = https://github.com/basmilius/raxos-openapi
+	url = git@github.com:RaxosPHP/openapi.git
 [submodule "rate-limit"]
 	path = rate-limit
-	url = https://github.com/basmilius/raxos-rate-limit
+	url = git@github.com:RaxosPHP/rate-limit.git
 [submodule "reflection"]
 	path = reflection
-	url = git@github.com:basmilius/raxos-reflection.git
+	url = git@github.com:RaxosPHP/reflection.git
 [submodule "router"]
 	path = router
-	url = https://github.com/basmilius/raxos-router
+	url = git@github.com:RaxosPHP/router.git
 [submodule "search"]
 	path = search
-	url = git@github.com:basmilius/raxos-search.git
+	url = git@github.com:RaxosPHP/search.git
 [submodule "security"]
 	path = security
-	url = git@github.com:basmilius/raxos-security.git
+	url = git@github.com:RaxosPHP/security.git
 [submodule "terminal"]
 	path = terminal
-	url = https://github.com/basmilius/raxos-terminal.git
+	url = git@github.com:RaxosPHP/terminal.git
 [submodule "wallet"]
 	path = wallet
-	url = git@github.com:basmilius/raxos-wallet.git
+	url = git@github.com:RaxosPHP/wallet.git
 [submodule "barcode"]
 	path = barcode
-	url = git@github.com:basmilius/raxos-barcode.git
+	url = git@github.com:RaxosPHP/barcode.git

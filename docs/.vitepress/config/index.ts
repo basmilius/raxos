@@ -44,14 +44,14 @@ export default defineConfig({
             }
         },
         socialLinks: [
-            {icon: 'github', link: 'https://github.com/basmilius/raxos'}
+            {icon: 'github', link: 'https://github.com/RaxosPHP/workspace'}
         ],
         editLink: {
-            pattern: 'https://github.com/basmilius/raxos/edit/main/docs/:path',
+            pattern: 'https://github.com/RaxosPHP/workspace/edit/main/docs/:path',
             text: 'Edit this page on GitHub'
         },
         footer: {
-            message: 'Released under the <a href="https://github.com/basmilius/raxos/blob/main/LICENSE">MIT License</a>.',
+            message: 'Released under the <a href="https://github.com/RaxosPHP/workspace/blob/main/LICENSE">MIT License</a>.',
             copyright: 'Copyright © 2017–present <a href="https://github.com/basmilius">Bas Milius</a>'
         },
         outline: {

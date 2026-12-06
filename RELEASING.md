@@ -1,12 +1,12 @@
 # Releasing Raxos
 
-Publish one GitHub release in `basmilius/raxos`. Its `Release libraries` workflow creates the same version tag and a GitHub release in each library repository, using the submodule commits pinned by the root release. Each library gets its own reviewed English release notes.
+Publish one GitHub release in `RaxosPHP/workspace`. Its `Release libraries` workflow creates the same version tag and a GitHub release in each library repository, using the submodule commits pinned by the root release. Each library gets its own reviewed English release notes.
 
 Release notes live in GitHub release bodies. The release agent prepares drafts in a temporary directory outside the repositories and attaches one `raxos-libraries.json` file to the root release. Changelogs and release manifests are never committed to the repositories.
 
 ## GitHub setup
 
-Create a repository Actions secret named `RAXOS_RELEASE_TOKEN` in `basmilius/raxos`. Use a fine-grained personal access token with access to all 21 `basmilius/raxos-*` library repositories and **Contents: write**. Include **Workflows: write** if the selected commits contain workflow changes relative to a library's current default branch. GitHub documents that additional permission for [release creation](https://docs.github.com/en/rest/releases/releases#create-a-release).
+Create a repository Actions secret named `RAXOS_RELEASE_TOKEN` in `RaxosPHP/workspace`. Use a fine-grained personal access token with access to all 21 library repositories in the `RaxosPHP` organization and **Contents: write**. Include **Workflows: write** if the selected commits contain workflow changes relative to a library's current default branch. GitHub documents that additional permission for [release creation](https://docs.github.com/en/rest/releases/releases#create-a-release).
 
 The root workflow's own `GITHUB_TOKEN` reads the root release, downloads its asset and checks Actions results. The cross-repository token creates library tags and releases. Store it only as the Actions secret.
 
@@ -39,7 +39,7 @@ The selected root commit must be on `origin/main`, and its latest push-triggered
 
    ```sh
    gh release create 3.2.0 <scratch>/3.2.0/raxos-libraries.json \
-     --repo basmilius/raxos --target <root-sha> --title 'Release 3.2.0' \
+     --repo RaxosPHP/workspace --target <root-sha> --title 'Release 3.2.0' \
      --notes-file <scratch>/3.2.0/raxos.md --latest
    ```
 

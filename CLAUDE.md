@@ -6,7 +6,7 @@ Raxos is een **PHP monorepo** met meerdere zelfstandige bibliotheken die Bas Mil
 
 Houd documentatie, voorbeelden, tests en rapporten gericht op Raxos. Gebruik algemene fixtures en beschrijf librarygedrag zonder namen, bronpaden of testresultaten van consumerprojecten.
 
-De repo is opgebouwd als een **git repository met submodules**. Elke submodule (`barcode`, `cache`, etc.) is een eigen git repository op GitHub onder `github.com/basmilius/raxos-<naam>`.
+De repo is opgebouwd als een **git repository met submodules**. Elke submodule (`barcode`, `cache`, etc.) is een eigen git repository op GitHub onder `github.com/RaxosPHP/<naam>`.
 
 ---
 
@@ -273,7 +273,7 @@ git commit -m "chore: bump barcode"
 
 ## Releasing
 
-Release uitsluitend de root `basmilius/raxos` met de `release`-skill. De rootworkflow publiceert dezelfde versie in alle libraryrepos, met hun eigen notes en de submodulecommits uit de gekozen rootcommit. Volg [RELEASING.md](RELEASING.md) voor de voorbereiding, review en het exacte `gh release create`-commando met release-asset.
+Release uitsluitend de root `RaxosPHP/workspace` met de `release`-skill. De rootworkflow publiceert dezelfde versie in alle libraryrepos, met hun eigen notes en de submodulecommits uit de gekozen rootcommit. Volg [RELEASING.md](RELEASING.md) voor de voorbereiding, review en het exacte `gh release create`-commando met release-asset.
 
 Release notes en manifests mogen niet als bestanden in de repositories worden opgeslagen of gecommit. Maak de Markdown-concepten buiten de repositories in een tijdelijke map, schrijf per library notes volgens de `release-notes`-skill en bundel ze met `tools/release.py` in `raxos-libraries.json`. Voeg dat bestand bij het aanmaken van de rootrelease als asset toe; publiceer niet eerst om het daarna te uploaden. De agent maakt alleen de rootrelease aan, de workflow maakt de librarytags en releases.
 

@@ -24,7 +24,7 @@ concurrency:
 
 jobs:
   release:
-    if: github.repository == 'basmilius/raxos'
+    if: github.repository == 'RaxosPHP/workspace'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

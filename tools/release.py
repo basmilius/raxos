@@ -13,7 +13,7 @@ from urllib.parse import quote
 from urllib.request import Request, urlopen
 
 
-ROOT_REPOSITORY = "basmilius/raxos"
+ROOT_REPOSITORY = "RaxosPHP/workspace"
 SEMVER = re.compile(r"v?(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?")
 SHA = re.compile(r"[0-9a-f]{40}")
 HEADINGS = ("⚠️ Breaking changes", "✨ New modules", "🚀 Features", "♿ Accessibility", "🐛 Fixes", "⚡ Performance", "🎨 Styles", "🧹 Chores")
@@ -44,7 +44,7 @@ def libraries(root, ref):
     modules = {}
     for section in config.sections():
         path = config[section]["path"]
-        repository = f"basmilius/raxos-{path}"
+        repository = f"RaxosPHP/{path}"
         allowed_urls = tuple(prefix + repository + suffix for prefix in ("https://github.com/", "git@github.com:") for suffix in ("", ".git"))
         if not re.fullmatch(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*", path) or config[section]["url"] not in allowed_urls or path in modules:
             raise ReleaseError(f"Unexpected submodule configuration: {section}")

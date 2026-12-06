@@ -20,7 +20,7 @@ hero:
             link: /packages/
         -   theme: alt
             text: View on GitHub
-            link: https://github.com/basmilius/raxos
+            link: https://github.com/RaxosPHP/workspace
 
 features:
     -   title: Core

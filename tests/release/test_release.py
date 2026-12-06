@@ -69,8 +69,8 @@ class ReleaseFixture(unittest.TestCase):
         self.directory.mkdir(parents=True)
         self.bundle = self.directory / release.ASSET_NAME
         self.entries = {
-            "cache": {"repository": "basmilius/raxos-cache", "commit": "a" * 40, "base": "3.1.0", "base_commit": "1" * 40},
-            "router": {"repository": "basmilius/raxos-router", "commit": "b" * 40, "base": "3.1.0", "base_commit": "2" * 40},
+            "cache": {"repository": "RaxosPHP/cache", "commit": "a" * 40, "base": "3.1.0", "base_commit": "1" * 40},
+            "router": {"repository": "RaxosPHP/router", "commit": "b" * 40, "base": "3.1.0", "base_commit": "2" * 40},
         }
         self.manifest = {"schema": 1, "tag": "3.2.0", "prerelease": False, "notes": "## 🐛 Fixes\n\n- Fix raxos behavior.\n", "libraries": self.entries}
         for name in ("raxos", "cache", "router"):
@@ -125,7 +125,7 @@ class ReleaseFixture(unittest.TestCase):
 
     def test_unexpected_submodule_owner_is_rejected(self):
         config = self.root / ".gitmodules"
-        config.write_text(config.read_text().replace("github.com/basmilius/", "github.com/other/"))
+        config.write_text(config.read_text().replace("github.com/RaxosPHP/", "github.com/other/"))
         self.git("add", ".gitmodules")
         self.git("-c", "commit.gpgsign=false", "commit", "-m", "Unexpected owner")
         with self.assertRaisesRegex(release.ReleaseError, "Unexpected submodule"):
@@ -158,7 +158,7 @@ class ReleaseFixture(unittest.TestCase):
                 self.api.existing[release.ROOT_REPOSITORY, "3.2.0"][flag] = False
 
     def test_unpushed_library_or_divergent_base_blocks_all_writes(self):
-        for path in (f"repos/basmilius/raxos-router/compare/{'b' * 40}...main", f"repos/basmilius/raxos-router/compare/{'2' * 40}...{'b' * 40}"):
+        for path in (f"repos/RaxosPHP/router/compare/{'b' * 40}...main", f"repos/RaxosPHP/router/compare/{'2' * 40}...{'b' * 40}"):
             with self.subTest(path=path):
                 self.api.comparisons = {path: "diverged"}
                 with self.assertRaisesRegex(release.ReleaseError, "ancestor"):
@@ -168,14 +168,14 @@ class ReleaseFixture(unittest.TestCase):
     def test_existing_wrong_tag_or_changed_base_is_never_overwritten(self):
         for tag in ("3.2.0", "3.1.0"):
             with self.subTest(tag=tag):
-                self.api.tags["basmilius/raxos-router", tag] = "f" * 40
+                self.api.tags["RaxosPHP/router", tag] = "f" * 40
                 with self.assertRaises(release.ReleaseError):
                     self.preflight()
                 self.assertEqual([], self.api.writes)
-                self.api.tags.pop(("basmilius/raxos-router", "3.2.0"), None)
+                self.api.tags.pop(("RaxosPHP/router", "3.2.0"), None)
 
     def test_newer_published_base_requires_updated_changelog(self):
-        self.api.history["basmilius/raxos-router"] = [{"tag_name": "3.1.1", "draft": False, "prerelease": False, "published_at": "2026-10-01T00:00:00Z"}]
+        self.api.history["RaxosPHP/router"] = [{"tag_name": "3.1.1", "draft": False, "prerelease": False, "published_at": "2026-10-01T00:00:00Z"}]
         with self.assertRaisesRegex(release.ReleaseError, "latest published release"):
             self.preflight()
 
@@ -186,7 +186,7 @@ class ReleaseFixture(unittest.TestCase):
         self.assertEqual(["dry-run", "dry-run"], [item["status"] for item in prepared])
         self.assertIn("Fix cache behavior", prepared[0]["payload"]["body"])
         self.assertNotIn("Fix router behavior", prepared[0]["payload"]["body"])
-        self.assertIn("raxos-cache/compare/3.1.0...3.2.0", prepared[0]["payload"]["body"])
+        self.assertIn("RaxosPHP/cache/compare/3.1.0...3.2.0", prepared[0]["payload"]["body"])
 
     def test_publish_creates_exact_tags_and_releases_once(self):
         prepared = self.preflight()
@@ -199,29 +199,29 @@ class ReleaseFixture(unittest.TestCase):
         self.assertEqual(4, len(self.api.writes))
 
     def test_partial_failure_resumes_without_republishing_completed_library(self):
-        self.api.failure = "repos/basmilius/raxos-router/releases"
+        self.api.failure = "repos/RaxosPHP/router/releases"
         prepared = self.preflight()
         with self.assertRaisesRegex(release.ReleaseError, "Temporary API"):
             release.publish(prepared, self.api, False)
         self.assertEqual(["published", "pending"], [item["status"] for item in prepared])
         release.publish(self.preflight(), self.api, False)
         release_paths = [path for path, _ in self.api.writes if path.endswith("/releases")]
-        self.assertEqual(1, release_paths.count("repos/basmilius/raxos-cache/releases"))
-        self.assertEqual(2, release_paths.count("repos/basmilius/raxos-router/releases"))
+        self.assertEqual(1, release_paths.count("repos/RaxosPHP/cache/releases"))
+        self.assertEqual(2, release_paths.count("repos/RaxosPHP/router/releases"))
 
     def test_tag_created_between_preflight_and_publish_is_verified(self):
         prepared = self.preflight()
-        self.api.tags["basmilius/raxos-cache", "3.2.0"] = "f" * 40
+        self.api.tags["RaxosPHP/cache", "3.2.0"] = "f" * 40
         with self.assertRaisesRegex(release.ReleaseError, "different commit"):
             release.publish(prepared, self.api, False)
         self.assertEqual([], self.api.writes)
 
     def test_existing_draft_or_different_notes_block_retry(self):
         prepared = self.preflight()
-        self.api.tags["basmilius/raxos-cache", "3.2.0"] = "a" * 40
+        self.api.tags["RaxosPHP/cache", "3.2.0"] = "a" * 40
         for mutation in ({"draft": True}, {"body": "Other notes"}, {"prerelease": True}, {"name": "Other title"}):
             with self.subTest(mutation=mutation):
-                self.api.existing["basmilius/raxos-cache", "3.2.0"] = dict(prepared[0]["payload"], **mutation)
+                self.api.existing["RaxosPHP/cache", "3.2.0"] = dict(prepared[0]["payload"], **mutation)
                 with self.assertRaisesRegex(release.ReleaseError, "differs"):
                     self.preflight()
 
@@ -286,9 +286,9 @@ class ReleaseFixture(unittest.TestCase):
 
     def test_real_gitmodules_url_variants_and_numeric_names_are_supported(self):
         config = self.root / ".gitmodules"
-        content = config.read_text().replace("https://github.com/basmilius/raxos-cache.git", "https://github.com/basmilius/raxos-cache")
-        content = content.replace("https://github.com/basmilius/raxos-router.git", "git@github.com:basmilius/raxos-router.git")
-        content += '[submodule "oauth2"]\n    path = oauth2\n    url = https://github.com/basmilius/raxos-oauth2\n'
+        content = config.read_text().replace("https://github.com/RaxosPHP/cache.git", "https://github.com/RaxosPHP/cache")
+        content = content.replace("https://github.com/RaxosPHP/router.git", "git@github.com:RaxosPHP/router.git")
+        content += '[submodule "oauth2"]\n    path = oauth2\n    url = https://github.com/RaxosPHP/oauth2\n'
         config.write_text(content)
         self.git("add", ".gitmodules")
         self.git("update-index", "--add", "--cacheinfo", f"160000,{'c' * 40},oauth2")
@@ -378,15 +378,15 @@ class ReleaseUnits(unittest.TestCase):
     def test_github_follows_annotated_tags_and_rejects_non_commits(self):
         api = release.GitHub("test-token")
         with patch.object(api, "request", side_effect=[{"object": {"type": "tag", "sha": "1" * 40}}, {"object": {"type": "commit", "sha": "a" * 40}}]):
-            self.assertEqual("a" * 40, api.tag_commit("basmilius/raxos-cache", "3.1.0"))
+            self.assertEqual("a" * 40, api.tag_commit("RaxosPHP/cache", "3.1.0"))
         with patch.object(api, "request", return_value={"object": {"type": "tree", "sha": "1" * 40}}):
             with self.assertRaisesRegex(release.ReleaseError, "resolve to a commit"):
-                api.tag_commit("basmilius/raxos-cache", "3.1.0")
+                api.tag_commit("RaxosPHP/cache", "3.1.0")
 
     def test_release_listing_is_paginated(self):
         api = release.GitHub("test-token")
         with patch.object(api, "request", side_effect=[[{"id": n} for n in range(100)], [{"id": 100}]]) as request:
-            self.assertEqual(101, len(api.releases("basmilius/raxos-cache")))
+            self.assertEqual(101, len(api.releases("RaxosPHP/cache")))
             self.assertIn("page=2", request.call_args.args[1])
 
     def test_optional_404_is_distinguished_from_permission_errors(self):

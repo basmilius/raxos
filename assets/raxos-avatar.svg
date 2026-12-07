@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="512" height="512">
+    <title>Raxos</title>
+    <rect width="400" height="400" fill="#111318"/>
+    <g transform="translate(200 200) scale(1.16) translate(-200 -200)">
+        <path d="M118 262V192C118 158 142 138 172 138C188 138 199 144 209 155L282 262" fill="none" stroke="#f3efe7" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M225 231L259.2 175.2" fill="none" stroke="#111318" stroke-width="64"/>
+        <path d="M206 262L282 138" fill="none" stroke="#5eead4" stroke-width="36" stroke-linecap="round"/>
+    </g>
+</svg>

@@ -1,5 +1,8 @@
-<a href="https://bas.dev">
-    <img src="https://bmcdn.nl/assets/branding/logo.svg" alt="Bas Milius" height="48" />
+<a href="https://raxos.dev" target="_blank" rel="noopener">
+    <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RaxosPHP/workspace/main/assets/raxos-symbol.svg"/>
+        <img src="https://raw.githubusercontent.com/RaxosPHP/workspace/main/assets/raxos-symbol-light.svg" alt="Raxos" height="42"/>
+    </picture>
 </a>
 
 ---
@@ -109,3 +112,11 @@ Follow [Releasing Raxos](RELEASING.md) for setup, agent preparation, approval an
 ## License
 
 [MIT](LICENSE). Copyright (c) 2017 - present Bas Milius.
+
+---
+
+<p align="center">
+    <a href="https://bas.dev" target="_blank" rel="noopener">
+        <img src="https://bmcdn.nl/assets/branding/logo.svg" alt="" height="30"/>
+    </a>
+</p>

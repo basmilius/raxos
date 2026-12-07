@@ -9,7 +9,8 @@ hero:
     text: 'A PHP monorepo of building blocks.'
     tagline: 'Twenty-one focused, standalone libraries for HTTP, routing, database, security and more. Built for PHP 8.5, each one published on its own.'
     image:
-        src: /logo.svg
+        light: /raxos-symbol-light.svg
+        dark: /raxos-symbol.svg
         alt: 'Raxos'
     actions:
         -   theme: brand

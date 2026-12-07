@@ -34,7 +34,10 @@ export default defineConfig({
         }
     },
     themeConfig: {
-        logo: '/logo.svg',
+        logo: {
+            light: '/raxos-symbol-light.svg',
+            dark: '/raxos-symbol.svg'
+        },
         nav,
         sidebar,
         search: {

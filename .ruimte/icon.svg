@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="100 120 200 160" width="200" height="160">
+    <title>Raxos</title>
+    <mask id="raxos-gap" maskUnits="userSpaceOnUse" x="100" y="120" width="200" height="160">
+        <rect x="100" y="120" width="200" height="160" fill="#fff"/>
+        <path d="M217.4 243.4L266.8 162.8" fill="none" stroke="#000" stroke-width="64"/>
+    </mask>
+    <path d="M118 262V192C118 158 142 138 172 138C188 138 199 144 209 155L282 262" fill="none" stroke="#f3efe7" stroke-width="36" stroke-linecap="round" stroke-linejoin="round" mask="url(#raxos-gap)"/>
+    <path d="M206 262L282 138" fill="none" stroke="#5eead4" stroke-width="36" stroke-linecap="round"/>
+</svg>

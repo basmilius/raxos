@@ -22,6 +22,7 @@
         <testsuite name="security"><directory suffix="Test.php">security/tests</directory></testsuite>
         <testsuite name="terminal"><directory suffix="Test.php">terminal/tests</directory></testsuite>
         <testsuite name="wallet"><directory suffix="Test.php">wallet/tests</directory></testsuite>
+        <testsuite name="release"><directory suffix="Test.php">tests/Release</directory></testsuite>
     </testsuites>
     <source><include>
         <directory>barcode/src</directory>

@@ -6,7 +6,11 @@ $config = simplexml_load_file($root . '/phpunit.xml');
 $directories = [$root . '/tests', $root . '/tools'];
 
 foreach ($config->testsuites->testsuite as $suite) {
-    $library = basename(dirname((string)$suite->directory));
+    if ((string)$suite->directory !== $suite['name'] . '/tests') {
+        continue;
+    }
+
+    $library = (string)$suite['name'];
     $directories[] = $root . '/' . $library . '/src';
     $directories[] = $root . '/' . $library . '/tests';
 }

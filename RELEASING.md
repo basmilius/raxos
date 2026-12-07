@@ -20,7 +20,7 @@ The selected root commit must be on `origin/main`, and its latest push-triggered
 2. Create a temporary parent directory with `mktemp -d`. Prepare drafts in a new child directory:
 
    ```sh
-   python3 tools/release.py prepare --tag 3.2.0 --ref <root-sha> --base 3.1.0 --directory <scratch>/3.2.0
+   php tools/release.php prepare --tag 3.2.0 --ref <root-sha> --base 3.1.0 --directory <scratch>/3.2.0
    ```
 
    The explicit `--base 3.1.0` is for the first orchestrated release: these repositories have existing version tags but no published GitHub releases. For subsequent releases, omit `--base`; the tool selects each library's previous published stable release, or its previous published release of either kind for prereleases. Without a published release or explicit base, it uses the library's first commit.
@@ -30,8 +30,8 @@ The selected root commit must be on `origin/main`, and its latest push-triggered
 5. Build the release asset and validate every note and pinned commit:
 
    ```sh
-   python3 tools/release.py bundle --tag 3.2.0 --ref <root-sha> --directory <scratch>/3.2.0
-   python3 tools/release.py validate --tag 3.2.0 --ref <root-sha> --bundle <scratch>/3.2.0/raxos-libraries.json
+   php tools/release.php bundle --tag 3.2.0 --ref <root-sha> --directory <scratch>/3.2.0
+   php tools/release.php validate --tag 3.2.0 --ref <root-sha> --bundle <scratch>/3.2.0/raxos-libraries.json
    ```
 
 6. Present the root and library notes for review, including the version, target SHA and comparison bases. The root release publishes all libraries, so that approval covers the prepared library releases too.
@@ -58,9 +58,8 @@ GitHub does not offer an atomic release across repositories. If an API call fail
 ## Local checks
 
 ```sh
-python3 -m unittest discover -s tests/release -v
 composer test:lint
 composer test
 ```
 
-Configure the disposable MySQL, MariaDB and Redis services described in [TESTING.md](TESTING.md) for the full library run. The release-tool tests use temporary Git repositories and a fake GitHub API; they publish nothing.
+Configure the disposable MySQL, MariaDB and Redis services described in [TESTING.md](TESTING.md) for the full library run. `composer test` includes the release-tool suite (`vendor/bin/pest --testsuite=release`), which uses temporary Git repositories and a fake GitHub API and publishes nothing.

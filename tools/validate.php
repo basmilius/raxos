@@ -6,7 +6,9 @@ $config = simplexml_load_file($root . '/phpunit.xml');
 $libraries = [];
 
 foreach ($config->testsuites->testsuite as $suite) {
-    $libraries[] = (string)$suite['name'];
+    if ((string)$suite->directory === $suite['name'] . '/tests') {
+        $libraries[] = (string)$suite['name'];
+    }
 }
 
 $actualLibraries = array_map(static fn(string $path): string => basename(dirname($path)), glob($root . '/*/composer.json'));

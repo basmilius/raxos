@@ -33,8 +33,11 @@ jobs:
           ref: refs/tags/${{ github.event.release.tag_name || inputs.tag }}
           fetch-depth: 0
           persist-credentials: false
-      - name: Test release tooling
-        run: python3 -m unittest discover -s tests/release -v
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: curl, json
+          coverage: none
       - name: Download library release notes
         env:
           GH_TOKEN: ${{ github.token }}
@@ -46,7 +49,7 @@ jobs:
           RAXOS_ROOT_TOKEN: ${{ github.token }}
           RAXOS_RELEASE_TAG: ${{ github.event.release.tag_name || inputs.tag }}
           RAXOS_RELEASE_DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
-        run: python3 tools/release.py publish --tag "$RAXOS_RELEASE_TAG" --bundle "$RUNNER_TEMP/raxos-libraries.json" --output "$RUNNER_TEMP/raxos-release-plan.json"
+        run: php tools/release.php publish --tag "$RAXOS_RELEASE_TAG" --bundle "$RUNNER_TEMP/raxos-libraries.json" --output "$RUNNER_TEMP/raxos-release-plan.json"
       - name: Upload release plan
         if: always()
         uses: actions/upload-artifact@v4

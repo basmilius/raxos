@@ -19,7 +19,7 @@ composer test:types
 composer test
 ```
 
-Run the release-tool tests with `python3 -m unittest discover -s tests/release -v`. They use temporary Git repositories and a fake GitHub API and are also included in the root Tests workflow.
+Run the release-tool tests with `vendor/bin/pest --testsuite=release`. They use temporary Git repositories and a fake GitHub API and are also part of `composer test` and the root Tests workflow.
 
 PHP 8.5 is required. Every suite fixes the default timezone to UTC, including when invoked with `composer test`. The CI extension set is `bcmath`, `ctype`, `dom`, `fileinfo`, `gd`, `intl`, `json`, `mbstring`, `openssl`, `pdo`, `pdo_mysql`, `pdo_sqlite`, `redis`, `simplexml` and `zip`. SQLite tests use an in-memory database. Mail and HTTP-provider payloads use SDK mocks and do not contact providers. Queue integration tests also use a disposable RabbitMQ 4 broker.
 

@@ -2,22 +2,28 @@
     --vp-font-family-base: 'Inter Variable', system-ui, -apple-system, sans-serif;
     --vp-font-family-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-    --vp-c-brand-1: #0070f3;
-    --vp-c-brand-2: #1a85ff;
-    --vp-c-brand-3: #005bd1;
-    --vp-c-brand-soft: rgba(0, 112, 243, 0.14);
+    --vp-c-brand-1: #0d8070;
+    --vp-c-brand-2: #0f9e8a;
+    --vp-c-brand-3: #0a6b5e;
+    --vp-c-brand-soft: rgba(15, 158, 138, 0.14);
 
     --vp-home-hero-name-color: transparent;
-    --vp-home-hero-name-background: linear-gradient(120deg, #0070f3 30%, #1a85ff);
-    --vp-home-hero-image-background-image: linear-gradient(-45deg, #0070f3 30%, #1a85ff);
+    --vp-home-hero-name-background: linear-gradient(120deg, #0d8070 30%, #2dd4bf);
+    --vp-home-hero-image-background-image: linear-gradient(-45deg, #0f9e8a 30%, #5eead4);
     --vp-home-hero-image-filter: blur(90px);
 }
 
 .dark {
-    --vp-c-brand-1: #3b8eea;
-    --vp-c-brand-2: #5ba3f0;
-    --vp-c-brand-3: #1f6dc4;
-    --vp-c-brand-soft: rgba(59, 142, 234, 0.18);
+    --vp-c-brand-1: #5eead4;
+    --vp-c-brand-2: #99f6e4;
+    --vp-c-brand-3: #2dd4bf;
+    --vp-c-brand-soft: rgba(94, 234, 212, 0.16);
+
+    --vp-button-brand-text: #111318;
+    --vp-button-brand-hover-text: #111318;
+    --vp-button-brand-active-text: #111318;
+
+    --vp-home-hero-name-background: linear-gradient(120deg, #5eead4 30%, #99f6e4);
 }
 
 .api-signature {
